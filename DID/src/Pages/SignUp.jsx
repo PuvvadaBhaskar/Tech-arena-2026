@@ -41,13 +41,6 @@ function SignUp() {
 
     try {
       // For demo: store user data in localStorage
-      const userData = {
-
-        fullName: formData.fullName,
-        email: formData.email,
-        createdAt: new Date().toISOString(),
-      }
-
       localStorage.setItem('user_email', formData.email)
       localStorage.setItem('user_name', formData.fullName)
       localStorage.setItem('user_logged_in', 'true')
@@ -57,8 +50,7 @@ function SignUp() {
       setTimeout(() => {
         navigate('/role-select')
       }, 1200)
-    } catch (err) {
-        
+    } catch {
       setAlert({ type: 'error', message: 'Sign up failed. Please try again.' })
     } finally {
       setLoading(false)
