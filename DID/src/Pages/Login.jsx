@@ -31,7 +31,7 @@ function Login() {
       setTimeout(() => {
         navigate('/role-select')
       }, 1200)
-    } catch (err) {
+    } catch {
       setAlert({ type: 'error', message: 'Login failed. Please try again.' })
     } finally {
       setLoading(false)

@@ -19,6 +19,14 @@ export const updateUserById = (id, payload) =>
 export const deleteUserById = (id) =>
   api.delete(`/api/users/${encodeURIComponent(id)}`)
 
+// Auth endpoints
+export const registerUser = (payload) => api.post('/api/auth/register', payload, jsonConfig)
+export const loginUser = (payload) => api.post('/api/auth/login', payload, jsonConfig)
+export const verifyEmail = (payload) => api.post('/api/auth/verify-email', payload, jsonConfig)
+export const resendVerificationEmail = (payload) => api.post('/api/auth/resend-verification', payload, jsonConfig)
+export const forgotPassword = (payload) => api.post('/api/auth/forgot-password', payload, jsonConfig)
+export const resetPassword = (payload) => api.post('/api/auth/reset-password', payload, jsonConfig)
+
 // DID endpoints
 export const createDid = (payload = {}) =>
   api.post('/api/did/create', payload, jsonConfig)
